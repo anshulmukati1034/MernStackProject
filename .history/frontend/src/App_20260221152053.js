@@ -1,0 +1,46 @@
+import React from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
+import Home from './pages/Home';
+import ProductList from './pages/ProductList';
+import ProductDetail from './pages/ProductDetail';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import VendorDashboard from './pages/VendorDashboard';
+import AdminPanel from './pages/AdminPanel';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ProtectedRoute from './components/ProtectedRoute';
+
+export default function App(){
+  return (
+    <div className="app">
+      <header>
+        <Link to="/">Multivendor</Link>
+        <nav>
+          <Link to="/products">Products</Link>
+          <Link to="/cart">Cart</Link>
+          <Link to="/vendor">Vendor</Link>
+          <Link to="/admin">Admin</Link>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Register</Link>
+        </nav>
+      </header>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home/>} />
+          <Route path="/products" element={<ProductList/>} />
+          <Route path="/products/:id" element={<ProductDetail/>} />
+          <Route path="/cart" element={<Cart/>} />
+          <Route path="/checkout" element={<Checkout/>} />
+          <Route path="/vendor" element={<ProtectedRoute role="vendor"><VendorDashboard/></ProtectedRoute>} />
+          <Route path="/vendor/products" element={<ProtectedRoute role="vendor"><VendorProducts/></ProtectedRoute>} />
+          <Route path="/vendor/products/new" element={<ProtectedRoute role="vendor"><ProductForm/></ProtectedRoute>} />
+          <Route path="/vendor/products/:id/edit" element={<ProtectedRoute role="vendor"><ProductForm/></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute role="admin"><AdminPanel/></ProtectedRoute>} />
+          <Route path="/login" element={<Login/>} />
+          <Route path="/register" element={<Register/>} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
